@@ -1,0 +1,3 @@
+package com.example.presentationofbackgrounds.backgrounds
+
+interface ShapeParams
