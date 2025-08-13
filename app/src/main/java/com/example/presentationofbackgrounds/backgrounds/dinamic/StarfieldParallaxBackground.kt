@@ -3,22 +3,22 @@ package com.example.presentationofbackgrounds.backgrounds.dinamic
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.example.presentationofbackgrounds.backgrounds.BackgroundVariant
-import com.example.presentationofbackgrounds.backgrounds.rememberFrameTime
+import kotlinx.coroutines.delay
 import kotlin.random.Random
 
 @Composable
-fun StarfieldParallaxBackground(
-    variant: BackgroundVariant,
-    fps30: Boolean = false
-) {
+fun StarfieldParallaxBackground(variant: BackgroundVariant) {
     val colors = variant.colorParams
-    val frame = rememberFrameTime(fps30)
     // 3 слоя звёзд с разной плотностью и скоростью
     val layers = remember {
         listOf(
@@ -26,6 +26,17 @@ fun StarfieldParallaxBackground(
             StarLayer(40, 0.30f),   // средние
             StarLayer(70, 0.50f)    // быстрые, мелкие
         )
+    }
+
+    // Создаем состояние для времени, которое будет обновляться
+    var time by remember { mutableFloatStateOf(System.nanoTime() / 1_000_000_000f) }
+
+    // Запускаем эффект, который будет обновлять состояние времени
+    LaunchedEffect(Unit) { // Unit означает, что эффект запускается один раз
+        while (true) {
+            delay(32) // Примерно 60 FPS, можно регулировать
+            time = System.nanoTime() / 1_000_000_000f
+        }
     }
 
     Canvas(Modifier.fillMaxSize()) {
@@ -37,15 +48,12 @@ fun StarfieldParallaxBackground(
                 endY = size.height
             )
         )
-
-        val t = frame / 1_000_000_000f
         val width = size.width
         val height = size.height
-
-        // 2. рисуем каждый слой
+        // 2. рисуем каждый слой, используя обновляемое состояние времени
         layers.forEach { layer ->
             val speedPx = layer.speedFactor * width * 0.05f  // px в секунду
-            val offsetX = (t * speedPx) % width
+            val offsetX = (time * speedPx) % width // Делим на 1000, чтобы получить секунды
 
             layer.stars.forEach { star ->
                 val x = (star.x * width + offsetX) % width

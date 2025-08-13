@@ -28,5 +28,5 @@ data class Background(
     val variants: List<BackgroundVariant>,// все варианты
     // функция-строитель: получает на вход выбранный вариант
     // и возвращает @Composable экран-фон
-    val content: @Composable (variant: BackgroundVariant, fps30: Boolean) -> Unit
+    val content: @Composable (variant: BackgroundVariant) -> Unit
 )

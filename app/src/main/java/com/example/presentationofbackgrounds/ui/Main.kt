@@ -61,7 +61,7 @@ fun Main(
                 Backgrounds.all
                     .firstOrNull { it.id == bgId }
                     ?.let { bg ->
-                        bg.content(bg.variants.getOrNull(index) ?: bg.variants.first(), true)
+                        bg.content(bg.variants.getOrNull(index) ?: bg.variants.first())
                     }
             }
 
@@ -79,7 +79,7 @@ fun Main(
                         }
                     ) {
                         Box {
-                            item.content(item.variants[variants[index]], true)
+                            item.content(item.variants[variants[index]])
 
                             Column(
                                 modifier = Modifier.fillMaxSize(),

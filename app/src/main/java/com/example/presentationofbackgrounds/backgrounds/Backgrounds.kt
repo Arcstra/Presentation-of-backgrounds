@@ -36,7 +36,7 @@ object Backgrounds {
                     colorParams = listOf(Color(0xFF27CECE))
                 ),
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 MonoBackground(variant)
             }
         ),
@@ -70,7 +70,7 @@ object Backgrounds {
                     description = R.string.vertical_5_gradient_static_description
                 ),
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 VerticalGradientBackground(variant)
             }
         ),
@@ -104,7 +104,7 @@ object Backgrounds {
                     description = R.string.diagonal_5_gradient_static_description
                 ),
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 DiagonalGradientBackground(variant)
             }
         ),
@@ -133,7 +133,7 @@ object Backgrounds {
                     description = R.string.rings_mint_breeze_desc
                 )
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 ConcentricRingsBackground(variant)
             }
         ),
@@ -167,7 +167,7 @@ object Backgrounds {
                     description = R.string.mountains_cherry_blossom_desc
                 )
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 LowPolyMountainsBackground(variant)
             }
         ),
@@ -197,7 +197,7 @@ object Backgrounds {
                     description = R.string.mosaic_monochrome_concrete_desc
                 )
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 GeometricMosaicBackground(variant)
             }
         ),
@@ -227,7 +227,7 @@ object Backgrounds {
                     description = R.string.nebula_cotton_candy_desc
                 )
             ),
-            content = { variant, _ ->
+            content = { variant ->
                 NebulaBackground(variant)
             }
         ),
@@ -267,8 +267,8 @@ object Backgrounds {
                     description = R.string.bubble_oil_desc
                 ),
             ),
-            content = { variant, fps30 ->
-                BubbleFlowBackground(variant, fps30)
+            content = { variant ->
+                BubbleFlowBackground(variant)
             }
         ),
 
@@ -306,8 +306,8 @@ object Backgrounds {
                     description = R.string.spiral_blood_moon_desc
                 ),
             ),
-            content = { variant, fps30 ->
-                RotatingSpiralBackground(variant, fps30)
+            content = { variant ->
+                RotatingSpiralBackground(variant)
             }
         ),
 
@@ -354,8 +354,8 @@ object Backgrounds {
                     description = R.string.aurora_dawn_desc
                 ),
             ),
-            content = { variant, fps30 ->
-                AuroraFlowBackground(variant, fps30)
+            content = { variant ->
+                AuroraFlowBackground(variant)
             }
         ),
 
@@ -389,8 +389,8 @@ object Backgrounds {
                     description = R.string.starfield_crimson_galaxy_desc
                 )
             ),
-            content = { variant, fps30 ->
-                StarfieldParallaxBackground(variant, fps30)
+            content = { variant ->
+                StarfieldParallaxBackground(variant)
             }
         ),
 
