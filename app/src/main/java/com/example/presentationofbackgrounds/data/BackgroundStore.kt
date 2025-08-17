@@ -14,6 +14,7 @@ val Context.wheelDataStore: DataStore<Preferences> by preferencesDataStore(name 
 class BackgroundStore(private val context: Context) {
 
     private val dataStore = context.wheelDataStore
+
     private object Keys {
         val SELECTED = stringPreferencesKey("selected_bg")
     }

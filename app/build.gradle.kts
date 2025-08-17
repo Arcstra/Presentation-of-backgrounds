@@ -63,6 +63,8 @@ dependencies {
     implementation(libs.ui.tooling.preview)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.appcompat.appcompat)
+    implementation(libs.material)
 
     // Icons
     implementation(libs.androidx.compose.material.material.icons.core)

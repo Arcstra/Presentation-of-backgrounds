@@ -10,10 +10,10 @@ import kotlinx.coroutines.launch
 
 class ViewerViewModel : ViewModel() {
     private val _variants = MutableStateFlow(List(Backgrounds.all.size) { 0 })
-    private val _bgIndex  = MutableStateFlow(0)
+    private val _bgIndex = MutableStateFlow(0)
 
     val variants: StateFlow<List<Int>> = _variants
-    val bgIndex: StateFlow<Int>        = _bgIndex
+    val bgIndex: StateFlow<Int> = _bgIndex
 
     fun getVariants(): List<Int> = _variants.value
 
@@ -29,6 +29,6 @@ class ViewerViewModel : ViewModel() {
     }
 
     fun setBackground(bgIndex: Int) = viewModelScope.launch {
-        _bgIndex.value  = bgIndex
+        _bgIndex.value = bgIndex
     }
 }

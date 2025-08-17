@@ -1,89 +1,13 @@
 <resources>
     <string name="app_name">Подборки обоев</string>
 
-    <!-- 1. Моно -->
-    <string name="mono_static_name">Моно</string>
-    <string name="mono_static_description">Абсолютно однотонное поле без прожилок, градиентов и движения — чистый цвет, который не отвлекает и подстраивается под любое настроение.</string>
+    <!-- Название ваших обоев -->
+    <string name="wallpaper_name">Динамические обои</string>
 
-    <!-- 2. Вертикальные градиенты -->
-    <string name="vertical_gradient_static_name">Восход</string>
-    <string name="vertical_gradient_static_description">Плавный вертикальный переход от глубокого индиго у нижнего края к тёплому персиковому у верхнего — будто рассвет, который поднимается вместе с экраном.</string>
-    <string name="vertical_1_gradient_static_name">Утренняя дымка</string>
-    <string name="vertical_1_gradient_static_description">Светлый голубой переходит в молочно-небесный, создавая ощущение утреннего тумана.</string>
-    <string name="vertical_2_gradient_static_name">Закатный пляж</string>
-    <string name="vertical_2_gradient_static_description">Нежный коралловый стекает в яркий томатный, будто солнце опускается к горизонту.</string>
-    <string name="vertical_3_gradient_static_name">Лесная глубь</string>
-    <string name="vertical_3_gradient_static_description">Тёмный хвойный переходит в живой зелёный, напоминая о свежем лесном воздухе.</string>
-    <string name="vertical_4_gradient_static_name">Морской рассвет</string>
-    <string name="vertical_4_gradient_static_description">Глубокий индиго плавно переходит в сапфир и заканчивается фиолетовым, будто рассвет над морем.</string>
-    <string name="vertical_5_gradient_static_name">Песочная дюна</string>
-    <string name="vertical_5_gradient_static_description">Насыщенная охра растекается в тёплый беж и заканчивается светлым песком, создавая ощущение подъёма по бархану.</string>
+    <!-- Описание для системного выбора обоев -->
+    <string name="wallpaper_description">Красивые динамические обои с множеством вариантов</string>
 
-    <!-- 3. Диагональные градиенты -->
-    <string name="diagonal_gradient_static_name">Луч</string>
-    <string name="diagonal_gradient_static_description">Диагональный поток, уходящий в дальний угол — ощущение направленного света, проникающего сквозь пространство.</string>
-    <string name="diagonal_1_gradient_static_name">Диагональная волна</string>
-    <string name="diagonal_1_gradient_static_description">Диагональный градиент от тёмно-синего к ярко-голубому — создаёт ощущение наклонной, ровной поверхности, по которой взгляд скользит вперёд.</string>
-    <string name="diagonal_2_gradient_static_name">Закатная стрела</string>
-    <string name="diagonal_2_gradient_static_description">Диагональный переход малинового к тёплому апельсину — будто стрела, летящая в сторону заката, задаёт направление и глубину.</string>
-    <string name="diagonal_3_gradient_static_name">Лесная тропа</string>
-    <string name="diagonal_3_gradient_static_description">Линейный градиент от густого тёмно-зелёного к мягкому салатовому — ощущение прямой тропы, уходящей вглубь хвойного леса.</string>
-    <string name="diagonal_4_gradient_static_name">Северное сияние</string>
-    <string name="diagonal_4_gradient_static_description">Трёхцветный диагональный переход: глубокая ночь → кобальтовый → ледяной голубой — создаёт ощущение холодного, движущегося света, как полярное сияние.</string>
-    <string name="diagonal_5_gradient_static_name">Пустынная заря</string>
-    <string name="diagonal_5_gradient_static_description">Трёхцветный линейный переход: охра → ярко-оранжевый → кремовый — будто рассвет над бескрайними песками, задаёт тёплое и мягкое направление.</string>
-
-    <!-- 4. Концентрические кольца -->
-    <string name="rings_solar_flare_name">Солнечная вспышка</string>
-    <string name="rings_solar_flare_desc">Ядро как раскалённая плазма, кольца уходят в золото и красный.</string>
-    <string name="rings_frozen_pulse_name">Ледяной импульс</string>
-    <string name="rings_frozen_pulse_desc">Ледяные кольца, напоминающие эхо сонара в арктических водах.</string>
-    <string name="rings_violet_eclipse_name">Фиолетовое затмение</string>
-    <string name="rings_violet_eclipse_desc">Глубокий фиолетовый сумрак, сужающийся к невидимому центру.</string>
-    <string name="rings_mint_breeze_name">Мятный бриз</string>
-    <string name="rings_mint_breeze_desc">Свежий летний коктейль из мяты и лайма.</string>
-
-    <!-- 5. Low-poly горы -->
-    <string name="mountains_alpine_dawn_name">Альпийский рассвет</string>
-    <string name="mountains_alpine_dawn_desc">Первые лучи солнца освещают заснеженные вершины.</string>
-    <string name="mountains_desert_mirage_name">Пустынный мираж</string>
-    <string name="mountains_desert_mirage_desc">Знойные оранжевые дюны и безжизненное бирюзовое небо.</string>
-    <string name="mountains_arctic_night_name">Арктическая ночь</string>
-    <string name="mountains_arctic_night_desc">Полярная ночь, горы подсвечены луной.</string>
-    <string name="mountains_cherry_blossom_name">Долина сакуры</string>
-    <string name="mountains_cherry_blossom_desc">Весна в японских горах — нежно-розовый закат и сиреневые тени.</string>
-
-    <!-- 6. Геометрическая мозаика -->
-    <string name="mosaic_cyber_grid_name">Кибер-сетка</string>
-    <string name="mosaic_cyber_grid_desc">Неоновое ретро-футуристическое табло.</string>
-    <string name="mosaic_candy_rush_name">Сладкий вихрь</string>
-    <string name="mosaic_candy_rush_desc">Сладкая мозаика из мармелада и зефира.</string>
-    <string name="mosaic_forest_tiles_name">Лесная плитка</string>
-    <string name="mosaic_forest_tiles_desc">Тёплые зелёные оттенки спокойного леса.</string>
-    <string name="mosaic_monochrome_concrete_name">Монохромный бетон</string>
-    <string name="mosaic_monochrome_concrete_desc">Строгие серые тона для минималистичного интерфейса.</string>
-
-    <!-- 7. Океанские волны -->
-    <string name="waves_tropical_lagoon_name">Тропический лагун</string>
-    <string name="waves_tropical_lagoon_desc">Бирюзовые волны над белым песком.</string>
-    <string name="waves_storm_surge_name">Штормовой вал</string>
-    <string name="waves_storm_surge_desc">Грозовые глубокие синие валы.</string>
-    <string name="waves_sunset_surf_name">Закатный прибой</string>
-    <string name="waves_sunset_surf_desc">Золотисто-алые блики на вечерней воде.</string>
-    <string name="waves_glacial_melt_name">Ледниковый распад</string>
-    <string name="waves_glacial_melt_desc">Холодные ледяные волны арктики.</string>
-
-    <!-- 8. Туманность -->
-    <string name="nebula_orion_dream_name">Мечта Ориона</string>
-    <string name="nebula_orion_dream_desc">Привычный пурпурно-синий космос с яркими звёздами.</string>
-    <string name="nebula_inferno_name">Пламенная туманность</string>
-    <string name="nebula_inferno_desc">Пылающие красные, оранжевые и жёлтые облака.</string>
-    <string name="nebula_emerald_void_name">Изумрудная пустота</string>
-    <string name="nebula_emerald_void_desc">Зловещий изумрудный туман в глубине космоса.</string>
-    <string name="nebula_cotton_candy_name">Галактический сахар</string>
-    <string name="nebula_cotton_candy_desc">Нежный розово-голубой космический коктейль.</string>
-
-    <!-- 9. Динамические пузырьки -->
+    <!-- Bubbles -->
     <string name="bubble_ocean_name">Океанский бриз</string>
     <string name="bubble_ocean_desc">Мягкие голубые пузырьки медленно плывут над глубоким морским градиентом.</string>
     <string name="bubble_mint_name">Мятный сплэш</string>
@@ -95,35 +19,7 @@
     <string name="bubble_oil_name">Космическая нефть</string>
     <string name="bubble_oil_desc">Тёмные пузырьки всплывают сквозь маслянистый космос.</string>
 
-    <!-- 10. Динамические спирали -->
-    <string name="spiral_inferno_name">Огненная спираль</string>
-    <string name="spiral_inferno_desc">Медленно вращающаяся спираль расплавленных красных и оранжевых оттенков.</string>
-    <string name="spiral_nebula_name">Туманностная спираль</string>
-    <string name="spiral_nebula_desc">Гипнотический водоворот межзвёздных пурпурных и розовых тонов.</string>
-    <string name="spiral_ice_name">Ледяная спираль</string>
-    <string name="spiral_ice_desc">Хрустальные аквамариновые нити вращаются, словно арктический ветер.</string>
-    <string name="spiral_forest_name">Лесная спираль</string>
-    <string name="spiral_forest_desc">Землисто-зелёные дуги крутятся в ритме тихого леса.</string>
-    <string name="spiral_blood_moon_name">Кровавая луна</string>
-    <string name="spiral_blood_moon_desc">Медленно вращающаяся кроваво-красная спираль, будто лунное затмение.</string>
-
-    <!-- Aurora variants -->
-    <string name="aurora_emerald_dance_name">Изумрудный танец</string>
-    <string name="aurora_emerald_dance_desc">Живые зелёно-бирюзовые ленты мерцают по ночному небу.</string>
-
-    <string name="aurora_rosy_glow_name">Розовое сияние</string>
-    <string name="aurora_rosy_glow_desc">Нежно-розовые волны света пульсируют в темноте.</string>
-
-    <string name="aurora_violet_stream_name">Фиолетовый поток</string>
-    <string name="aurora_violet_stream_desc">Глубокие фиолетовые полосы текут горизонтально, как космическая река.</string>
-
-    <string name="aurora_firefly_name">Светлячки</string>
-    <string name="aurora_firefly_desc">Смесь золотого, жёлтого и зелёного — будто стая светлячков в тёплом летнем воздухе.</string>
-
-    <string name="aurora_dawn_name">Северное сияние на рассвете</string>
-    <string name="aurora_dawn_desc">Бирюзово-золотые лучи, будто первые солнечные отблески на полярном небе.</string>
-
-    <!-- Starfield variants -->
+    <!-- Starfield -->
     <string name="starfield_deep_space_name">Глубокий космос</string>
     <string name="starfield_deep_space_desc">Бескрайняя чернильная тьма, по которой скользят звёзды.</string>
 

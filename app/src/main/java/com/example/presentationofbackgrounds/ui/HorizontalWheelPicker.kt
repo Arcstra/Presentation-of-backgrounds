@@ -1,6 +1,5 @@
 package com.example.presentationofbackgrounds.ui
 
-import android.util.Log
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -45,8 +44,6 @@ fun HorizontalWheelPicker(
     require(pages.isNotEmpty())
     require(visibleDots > 1)
 
-    Log.d("WheelPicker", startPage.toString())
-
     val pageCount = pages.size
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -66,9 +63,9 @@ fun HorizontalWheelPicker(
         val diff = target - current
         val half = periodPx / 2
         return when {
-            diff >  half -> diff - periodPx
+            diff > half -> diff - periodPx
             diff < -half -> diff + periodPx
-            else         -> diff
+            else -> diff
         }
     }
 
@@ -83,7 +80,8 @@ fun HorizontalWheelPicker(
 
                 detectDragGestures(
                     onDragEnd = {
-                        val closest = ((offsetPx.value / cellPx).roundToInt() + pageCount * 10000) % pageCount
+                        val closest =
+                            ((offsetPx.value / cellPx).roundToInt() + pageCount * 10000) % pageCount
                         scope.launch {
                             offsetPx.animateTo(
                                 offsetPx.value + shortestPath(offsetPx.value, closest * cellPx),
@@ -122,7 +120,7 @@ fun HorizontalWheelPicker(
                     val scaleY = lerp(1f, 0.8f, fraction)
 
                     // корректные размеры овала
-                    val width  = dotPx * scaleX
+                    val width = dotPx * scaleX
                     val height = dotPx * scaleY
                     val dotSize = Size(width, height)
 

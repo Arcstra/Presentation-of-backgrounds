@@ -46,7 +46,7 @@ fun Main(
 ) {
     val all = Backgrounds.all
     val context = LocalContext.current
-    val store   = remember { BackgroundStore(context) }
+    val store = remember { BackgroundStore(context) }
     val startPages by remember { mutableStateOf(viewModel.variants.value) }
     val selected by store.selectedBackground.collectAsState(initial = null)
     val variants by viewModel.variants.collectAsState()
@@ -86,7 +86,9 @@ fun Main(
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(8.dp),
                                     horizontalArrangement = Arrangement.Start,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -107,7 +109,9 @@ fun Main(
                                     }
                                 }
                                 Row(
-                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(8.dp),
                                     horizontalArrangement = Arrangement.End,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
