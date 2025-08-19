@@ -3,9 +3,11 @@ package com.example.presentationofbackgrounds.backgrounds
 import androidx.compose.ui.graphics.Color
 import com.example.presentationofbackgrounds.R
 import com.example.presentationofbackgrounds.backgrounds.dinamic.BubbleFlowBackground
+import com.example.presentationofbackgrounds.backgrounds.dinamic.SnakeCellsBackground
 import com.example.presentationofbackgrounds.backgrounds.dinamic.StarfieldParallaxBackground
 import com.example.presentationofbackgrounds.wallpaperengine.WallpaperRenderer
 import com.example.presentationofbackgrounds.wallpaperengine.renderers.BubbleRenderer
+import com.example.presentationofbackgrounds.wallpaperengine.renderers.SnakeCellsRenderer
 import com.example.presentationofbackgrounds.wallpaperengine.renderers.StarfieldRenderer
 
 object Backgrounds {
@@ -105,6 +107,76 @@ object Backgrounds {
             }
         ),
 
+        Background(
+            id = "snake_background",
+            type = BackgroundType.DYNAMIC,
+            variants = listOf(
+                // Вариант 1: Классическая змейка
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF00FF00), // snakeColor - ярко-зеленая змейка
+                        Color(0xFF000000), // backgroundColor - черный фон
+                        Color(0xFF333333)  // gridColor - темно-серая сетка
+                    ),
+                    name = R.string.snake_classic_name,
+                    description = R.string.snake_classic_desc
+                ),
 
+                // Вариант 2: Океанские глубины
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF00B4D8), // snakeColor - ярко-голубая змейка
+                        Color(0xFF03071E), // backgroundColor - почти черный фон
+                        Color(0xFF1D3557)  // gridColor - темно-синяя сетка
+                    ),
+                    name = R.string.snake_ocean_name,
+                    description = R.string.snake_ocean_desc
+                ),
+
+                // Вариант 3: Закатный оазис
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFFFF6B6B), // snakeColor - персиковая змейка
+                        Color(0xFF4E4E50), // backgroundColor - темно-серый фон
+                        Color(0xFFFF9F1C)  // gridColor - ярко-желтая сетка
+                    ),
+                    name = R.string.snake_sunset_name,
+                    description = R.string.snake_sunset_desc
+                ),
+
+                // Вариант 4: Неоновый поток
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF00FFFF), // snakeColor - ярко-бирюзовая змейка
+                        Color(0xFF1A1A2E), // backgroundColor - темно-синий фон
+                        Color(0xFF4ECCA3)  // gridColor - аквамариновая сетка
+                    ),
+                    name = R.string.snake_neon_name,
+                    description = R.string.snake_neon_desc
+                ),
+
+                // Вариант 5: Лесная тропа
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF2E8B57), // snakeColor - морская волна (зеленая)
+                        Color(0xFF0D1B1E), // backgroundColor - почти черный фон
+                        Color(0xFF556B2F)  // gridColor - темно-оливковая сетка
+                    ),
+                    name = R.string.snake_forest_name,
+                    description = R.string.snake_forest_desc
+                )
+            ),
+            renderer = object : WallpaperRendererFactory {
+                override fun createRenderer(
+                    width: Int,
+                    height: Int,
+                    density: Float,
+                    colors: IntArray
+                ): WallpaperRenderer {
+                    return SnakeCellsRenderer(width, height, density, colors)
+                }
+            },
+            content = { variant -> SnakeCellsBackground(variant) }
         )
+    )
 }

@@ -54,7 +54,7 @@ class WallpaperService : WallpaperService() {
 
             if (visible) {
                 loadSettings()
-                createRenderer()
+                // renderer?.onVisibilityChanged(true)
                 startAnimation()
             } else {
                 stopAnimation()

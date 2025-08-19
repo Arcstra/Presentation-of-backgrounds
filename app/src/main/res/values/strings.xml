@@ -35,5 +35,19 @@
     <string name="starfield_crimson_galaxy_name">Багровая галактика</string>
     <string name="starfield_crimson_galaxy_desc">Тёплые алые звёзды, проносящиеся сквозь кровавый мрак.</string>
 
+    <!-- Snake -->
+    <string name="snake_classic_name">Классическая змейка</string>
+    <string name="snake_classic_desc">Динамичные зеленые змейки на темном фоне с серой сеткой</string>
 
+    <string name="snake_ocean_name">Океанские глубины</string>
+    <string name="snake_ocean_desc">Синие волны, плавно перетекающие в темные океанские глубины</string>
+
+    <string name="snake_sunset_name">Закатный оазис</string>
+    <string name="snake_sunset_desc">Теплые оттенки заката, перетекающие от оранжевого к фиолетовому</string>
+
+    <string name="snake_neon_name">Неоновый поток</string>
+    <string name="snake_neon_desc">Яркие неоновые линии в киберпанк-стиле на темном фоне</string>
+
+    <string name="snake_forest_name">Лесная тропа</string>
+    <string name="snake_forest_desc">Зеленые и коричневые тона, напоминающие прогулку по лесу</string>
 </resources>
