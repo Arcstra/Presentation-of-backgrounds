@@ -1,15 +1,21 @@
 package com.example.presentationofbackgrounds.wallpaperengine.renderers
 
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.Shader
+import android.util.Log
 import com.example.presentationofbackgrounds.wallpaperengine.WallpaperRenderer
+import kotlin.math.sin
 import kotlin.random.Random
+
+private const val MAX_RADIUS_BUBBLES = 32
 
 /**
  * Рендерер для динамического фона "Пузырьки" (BubbleFlowBackground)
- * Теперь учитывает плотность экрана для одинаковой плотности элементов на всех устройствах
+ * Теперь соответствует улучшенной Composable версии с радиальными градиентами и естественным движением
  */
 class BubbleRenderer(
     private var width: Int,
@@ -17,13 +23,16 @@ class BubbleRenderer(
     private val density: Float, // Коэффициент плотности экрана
     private val gradientColors: IntArray
 ) : WallpaperRenderer {
-
     // Конвертируем размеры в dp (density-independent pixels)
     private var widthDp = width / density
     private var heightDp = height / density
 
+    // Отступ от краёв экрана
+    private val yOffset = MAX_RADIUS_BUBBLES * density
+
     // Текущее время в секундах для анимации
-    private var time = System.nanoTime() / 1_000_000_000f
+    private var time = 0f
+    private var oldTime = System.nanoTime() / 1_000_000_000f
 
     // Пузырьки (их количество теперь зависит от физического размера экрана)
     private val bubbles = MutableList(
@@ -31,51 +40,89 @@ class BubbleRenderer(
     ) { createBubble() }
 
     override fun updateTime() {
-        time = System.nanoTime() / 1_000_000_000f
+        val newTime = System.nanoTime() / 1_000_000_000f
+        time += newTime - oldTime
+        Log.d("deltaTime", (newTime - oldTime).toString())
+        oldTime = newTime
     }
 
     override fun draw(canvas: Canvas) {
-        // 1. Рисуем градиентный фон (белый сверху → цвет внизу)
+        // 1. Рисуем градиентный фон (цвет сверху → белый внизу)
         drawGradientBackground(canvas)
 
         // 2. Рисуем каждый пузырек
         bubbles.forEach { bubble ->
             // Движемся снизу вверх
-            val visibleYDp =
-                (bubble.y0 * height - time * bubble.speed) % (height * 2) + height * 1.5f
+            val visibleY =
+                (time * bubble.speed - bubble.y0 * height) % (height + yOffset * 2) * (-1) + height + yOffset
 
-            val paint = Paint().apply {
-                isAntiAlias = true
-                color = bubble.color.toInt()
-                alpha = (bubble.alpha * 256).toInt()
-            }
+            // Горизонтальный сдвиг с использованием синуса (как в Composable версии)
+            val horizontalOffset =
+                sin(time * bubble.speed * 0.12f + bubble.phase) / bubble.radius / bubble.radius * 4000f
+            val centerX = bubble.x * width + horizontalOffset
 
-            // Радиус тоже в dp, конвертируем в px
-            val radiusPx = bubble.radius * density
-
-            canvas.drawCircle(bubble.x * width, visibleYDp, radiusPx, paint)
+            // Рисуем пузырек с радиальным градиентом
+            drawBubbleWithGradient(canvas, bubble, centerX, visibleY)
         }
     }
 
+    private fun drawBubbleWithGradient(
+        canvas: Canvas,
+        bubble: Bubble,
+        centerX: Float,
+        centerY: Float
+    ) {
+        // Создаем радиальный градиент для пузырька
+        val radiusPx = bubble.radius * density
+
+        // Создаем цвета с правильной прозрачностью
+        val colors = intArrayOf(
+            Color.argb(
+                ((bubble.alpha - 0.05f) * 255).toInt(),
+                255, 255, 255
+            ),
+            Color.argb(
+                ((bubble.alpha + 0.05f) * 255).toInt(),
+                255, 255, 255
+            )
+        )
+
+        // Позиции цветов в градиенте (0.0 - центр, 1.0 - край)
+        val stops = floatArrayOf(0.0f, 1.0f)
+
+        val radialGradient = RadialGradient(
+            centerX,
+            centerY,
+            radiusPx,
+            colors,
+            stops,
+            Shader.TileMode.CLAMP
+        )
+
+        val paint = Paint().apply {
+            isAntiAlias = true
+            shader = radialGradient
+        }
+
+        canvas.drawCircle(centerX, centerY, radiusPx, paint)
+    }
+
     private fun drawGradientBackground(canvas: Canvas) {
-        // Создаем вертикальный градиент (сверху цвет → белый внизу)
+        // Создаем вертикальный градиент (цвет сверху → белый внизу)
         // Обратите внимание: в Compose используется colors.asReversed(), поэтому здесь тоже переворачиваем
         val reversedColors = IntArray(gradientColors.size)
         for (i in gradientColors.indices) {
             reversedColors[i] = gradientColors[gradientColors.size - 1 - i]
         }
-
         val gradient = LinearGradient(
             0f, 0f, 0f, height.toFloat(),
             reversedColors,
             null,
             Shader.TileMode.CLAMP
         )
-
         val paint = Paint().apply {
             isAntiAlias = true
         }
-
         paint.shader = gradient
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
     }
@@ -83,16 +130,13 @@ class BubbleRenderer(
     override fun onSurfaceChanged(width: Int, height: Int) {
         // Сохраняем текущее время
         val currentTime = this.time
-
         // Обновляем размеры в dp
         this.width = width
         this.height = height
         this.widthDp = width / density
         this.heightDp = height / density
-
         // Пересчитываем количество пузырьков только если изменение значительное
         val newBubbleCount = calculateBubbleCount()
-
         // Добавляем новые пузырьки, если их стало больше
         if (newBubbleCount > bubbles.size) {
             repeat(newBubbleCount - bubbles.size) {
@@ -103,7 +147,6 @@ class BubbleRenderer(
         else if (newBubbleCount < bubbles.size) {
             bubbles.subList(newBubbleCount, bubbles.size).clear()
         }
-
         // Восстанавливаем время
         this.time = currentTime
     }
@@ -121,7 +164,7 @@ class BubbleRenderer(
      * Использует эмпирическую константу 7000, подобранную для оптимальной плотности
      */
     private fun calculateBubbleCount(): Int {
-        val bubbleCount = (widthDp * heightDp / 7000).toInt()
+        val bubbleCount = (widthDp * heightDp / 10_000).toInt()
         return bubbleCount
     }
 
@@ -131,18 +174,20 @@ class BubbleRenderer(
         var y0: Float,
         val speed: Float,
         val radius: Float,
-        val color: Long,
-        val alpha: Float
+        val alpha: Float,
+        val phase: Float
     )
 
     private fun createBubble(): Bubble {
+        val radius = Random.nextDouble(16.0, MAX_RADIUS_BUBBLES.toDouble()).toFloat()
+        val speed = 1600 / (radius - 10) // Соответствует улучшенной версии Composable
         return Bubble(
             x = Random.nextFloat(),
-            y0 = Random.nextFloat() * 2,
-            speed = (50..200).random().toFloat(),
-            radius = (16..32).random().toFloat(), // 16..32 dp
-            color = 0xFFFFFFFF, // Белый
-            alpha = 0.15f
+            y0 = Random.nextFloat(),
+            speed = speed,
+            radius = radius,
+            alpha = Random.nextDouble(0.1, 0.2).toFloat(),
+            phase = Random.nextFloat() * 2 * Math.PI.toFloat()
         )
     }
 }

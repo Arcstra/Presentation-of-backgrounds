@@ -88,8 +88,8 @@ class WallpaperService : WallpaperService() {
             animationRunning = true
             drawThread = Thread {
                 while (animationRunning) {
-                    // Обновляем время (~60 FPS)
-                    Thread.sleep(32)
+                    // Обновляем время
+                    Thread.sleep(16)
 
                     // Обновляем состояние анимации
                     renderer?.updateTime()
