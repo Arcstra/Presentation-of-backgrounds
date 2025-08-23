@@ -4,10 +4,12 @@ import androidx.compose.ui.graphics.Color
 import com.example.presentationofbackgrounds.R
 import com.example.presentationofbackgrounds.backgrounds.dinamic.BubbleFlowBackground
 import com.example.presentationofbackgrounds.backgrounds.dinamic.SnakeCellsBackground
+import com.example.presentationofbackgrounds.backgrounds.dinamic.SnowFallBackground
 import com.example.presentationofbackgrounds.backgrounds.dinamic.StarfieldParallaxBackground
 import com.example.presentationofbackgrounds.wallpaperengine.WallpaperRenderer
 import com.example.presentationofbackgrounds.wallpaperengine.renderers.BubbleRenderer
 import com.example.presentationofbackgrounds.wallpaperengine.renderers.SnakeCellsRenderer
+import com.example.presentationofbackgrounds.wallpaperengine.renderers.SnowFallRenderer
 import com.example.presentationofbackgrounds.wallpaperengine.renderers.StarfieldRenderer
 
 object Backgrounds {
@@ -108,7 +110,7 @@ object Backgrounds {
         ),
 
         Background(
-            id = "snake_background",
+            id = "snake",
             type = BackgroundType.DYNAMIC,
             variants = listOf(
                 // Вариант 1: Классическая змейка
@@ -177,6 +179,69 @@ object Backgrounds {
                 }
             },
             content = { variant -> SnakeCellsBackground(variant) }
+        ),
+
+        Background(
+            id = "snowfall",
+            type = BackgroundType.DYNAMIC,
+            variants = listOf(
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFFE6F7FF), // Верх
+                        Color(0xFFB3E0FF), // Средина
+                        Color(0xFF80C8FF)  // Низ
+                    ),
+                    name = R.string.snow_variant_1_name,
+                    description = R.string.snow_variant_1_desc
+                ),
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF0A1128), // Верх
+                        Color(0xFF1B263B), // Средина
+                        Color(0xFF415A77)  // Низ
+                    ),
+                    name = R.string.snow_variant_2_name,
+                    description = R.string.snow_variant_2_desc
+                ),
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFFFF9E80), // Верх
+                        Color(0xFFFF6B6B), // Средина
+                        Color(0xFF4ECDC4)  // Низ
+                    ),
+                    name = R.string.snow_variant_3_name,
+                    description = R.string.snow_variant_3_desc
+                ),
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFF0D1B2A), // Верх
+                        Color(0xFF00B4D8), // Средина
+                        Color(0xFF90E0EF)  // Низ
+                    ),
+                    name = R.string.snow_variant_4_name,
+                    description = R.string.snow_variant_4_desc
+                ),
+                BackgroundVariant(
+                    colorParams = listOf(
+                        Color(0xFFA9A9A9), // Верх
+                        Color(0xFFD3D3D3), // Средина
+                        Color(0xFFFFFFFF)  // Низ
+                    ),
+                    name = R.string.snow_variant_5_name,
+                    description = R.string.snow_variant_5_desc
+                )
+            ),
+            renderer = object : WallpaperRendererFactory {
+                override fun createRenderer(
+                    width: Int,
+                    height: Int,
+                    density: Float,
+                    colors: IntArray
+                ): WallpaperRenderer {
+                    return SnowFallRenderer(width, height, density, colors)
+                }
+            },
+            content = { variant -> SnowFallBackground(variant) }
         )
     )
 }
