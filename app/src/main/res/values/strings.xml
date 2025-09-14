@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Подборки обоев</string>
+    <string name="app_name">Живые обои</string>
 
     <!-- Название ваших обоев -->
     <string name="wallpaper_name">Динамические обои</string>
