@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -116,12 +117,11 @@ fun ViewerBackground(
                         .padding(innerPadding)
                 ) {
                     // Название
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(top = 64.dp),
-                        contentAlignment = Alignment.Center
+                    Column(
+                        Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        Box(modifier = Modifier.weight(1f))
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(12.dp))
@@ -134,6 +134,7 @@ fun ViewerBackground(
                                 style = MaterialTheme.typography.displaySmall
                             )
                         }
+                        Box(modifier = Modifier.weight(8f))
                     }
 
                     // Описание
@@ -145,6 +146,7 @@ fun ViewerBackground(
                     ) {
                         Box(
                             Modifier
+                                .widthIn(max = 440.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(Color.DarkGray.copy(alpha = 0.55f))
                                 .padding(8.dp)

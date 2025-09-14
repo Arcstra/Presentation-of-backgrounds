@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -65,14 +68,17 @@ fun Main(
                     }
             }
 
-            LazyColumn(
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(336.dp),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                contentPadding = PaddingValues(16.dp),
             ) {
                 itemsIndexed(all, key = { _, item -> item.id }) { index: Int, item: Background ->
                     Card(
-                        modifier = Modifier.size(320.dp, 180.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(180.dp)
+                            .padding(8.dp),
                         onClick = {
                             viewModel.setBackground(index)
                             toViewer()
@@ -134,7 +140,6 @@ fun Main(
                             }
                         }
                     }
-                    Spacer(Modifier.height(24.dp))
                 }
             }
         }
